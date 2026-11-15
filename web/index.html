@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontario Fire Alarm & Emergency Lighting Checker | Dust 2 Engineering Inc.</title>
+<style>
+:root{color-scheme:dark}
+body{background:#0e1116;color:#e6e9ee;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;padding:24px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:1.55rem;line-height:1.25;margin:.2em 0 .1em}
+h2{font-size:1.15rem;margin-top:1.6em;color:#ffd479}
+.sub{color:#9fb0c3;margin:.2em 0 1.2em}
+.card{background:#161b22;border:1px solid #2b333f;border-radius:12px;padding:18px;margin:14px 0}
+label{display:block;margin:.7em 0 .25em;color:#c8d3e0;font-size:.95rem}
+input,select{width:100%;box-sizing:border-box;background:#0e1116;color:#e6e9ee;border:1px solid #39424f;border-radius:8px;padding:9px;font-size:1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+button{background:#f0a832;color:#14100a;border:0;border-radius:8px;padding:11px 18px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:14px}
+pre{background:#0a0d11;border:1px solid #2b333f;border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid #2b333f;padding:6px 8px;text-align:left}
+th{background:#1b212b}
+.small{color:#9fb0c3;font-size:.88rem}
+a{color:#7cc4ff}
+.pass{color:#7ee2a0}.fail{color:#ff9c9c}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Ontario Fire Alarm & Emergency Lighting Checker</h1>
+<p class="sub">Is a fire alarm system required? OBC 2024, 3.2.4.1 — plus emergency lighting levels and durations (3.2.7.3/3.2.7.4).</p>
+<div class="card">
+<label>Automatic sprinkler system installed?</label>
+<select id="spr"><option value="yes">Yes — sprinklered</option><option value="no">No</option><option value="13d">Yes — NFPA 13D only</option></select>
+<label>Building class for emergency-power duration</label>
+<select id="cls"><option value="other">Any other occupancy (default)</option><option value="high">High building (Subsection 3.2.6)</option><option value="groupB">Group B, not a high building</option><option value="retirement">Contains a Group C retirement home</option><option value="art51_60">Within Article 3.2.2.51. or 3.2.2.60.</option></select>
+<h2>Unsprinklered-building triggers — Sentence 3.2.4.1.(4)</h2>
+<label><input type="checkbox" class="trig" value="contained" style="width:auto"> Contains a contained use area</label><label><input type="checkbox" class="trig" value="impeded" style="width:auto"> Contains an impeded egress zone</label><label><input type="checkbox" class="trig" value="storeys4" style="width:auto"> More than 3 storeys in building height (including below the first storey)</label><label><input type="checkbox" class="trig" value="ol300" style="width:auto"> Total occupant load more than 300 (other than open-air seating)</label><label><input type="checkbox" class="trig" value="ol150af" style="width:auto"> Occupant load more than 150 above or below the first storey</label><label><input type="checkbox" class="trig" value="school40" style="width:auto"> School, college or child care facility with occupant load more than 40</label><label><input type="checkbox" class="trig" value="licensed150" style="width:auto"> Licensed beverage establishment or licensed restaurant with occupant load more than 150</label><label><input type="checkbox" class="trig" value="f3_75" style="width:auto"> Group F, Division 3 (low-hazard industrial) occupant load more than 75 above or below the first storey</label><label><input type="checkbox" class="trig" value="f2_75" style="width:auto"> Group F, Division 2 (medium-hazard industrial) occupant load more than 75 above or below the first storey</label><label><input type="checkbox" class="trig" value="sleep10" style="width:auto"> Residential occupancy with sleeping accommodation for more than 10 persons</label><label><input type="checkbox" class="trig" value="f1_25" style="width:auto"> Group F, Division 1 (high-hazard industrial) occupant load more than 25</label><label><input type="checkbox" class="trig" value="ol300below" style="width:auto"> Occupant load more than 300 below an open-air seating area</label><label><input type="checkbox" class="trig" value="treat10" style="width:auto"> Care and treatment occupancy for more than 10 persons receiving care or treatment</label><label><input type="checkbox" class="trig" value="care10" style="width:auto"> Care occupancy for more than 10 persons receiving care</label>
+<h2>Exemptions (unsprinklered buildings)</h2>
+<label><input type="checkbox" class="exem" value="hotel_direct" style="width:auto"> Hotel, 3 storeys or less, every suite with direct access to an exterior exit facility at ground level — (4.1)</label>
+<label><input type="checkbox" class="exem" value="suites4_direct" style="width:auto"> Residential: 4 suites or fewer share a common egress, or each suite has direct exterior exit access — (5)</label>
+<label><input type="checkbox" class="exem" value="storage_garage_2292" style="width:auto"> Storage garage per Article 3.2.2.92., no other occupancies — (6)</label>
+<button onclick="calc()">Check</button>
+<pre id="out">Answer the questions.</pre>
+</div>
+<div class="card"><h2>Emergency lighting — 3.2.7.3</h2>
+<p>Average illumination not less than <b>10 lx</b> at floor or tread level (minimum 1 lx)
+is required in exits, public corridors, corridors serving classrooms, commercial kitchen
+food-preparation areas, public washrooms, universal washrooms, day care floor areas and
+the other spaces listed in the data file. Note: in the 2024 Code, emergency lighting is
+Article 3.2.7.3 — Article 3.4.5.1 is exit signage.</p></div>
+<p class="small">Free tool by <b>Dust 2 Engineering Inc.</b>, Mississauga, Ontario — building permit
+drawings for restaurants and small commercial projects across the GTA, stamped by an Ontario P.Eng.
+Flat rate $3,500–$5,000. Questions or a project to discuss: open an issue in this repository.</p>
+</div>
+<script>
+
+const DUR = {"high": "2 h \u2014 building within Subsection 3.2.6 (high buildings), 3.2.7.4.(1)(b)", "groupB": "1 h \u2014 Group B building not within Subsection 3.2.6", "retirement": "1 h \u2014 building containing a Group C retirement home, not within Subsection 3.2.6", "art51_60": "1 h \u2014 building within Article 3.2.2.51. or 3.2.2.60.", "other": "30 min \u2014 any other occupancy (the default)"};
+function calc(){
+  const spr=document.getElementById('spr').value, cls=document.getElementById('cls').value;
+  let req=false; const why=[];
+  if(spr==='yes'){ req=true; why.push('3.2.4.1.(1): an automatic sprinkler system is installed'); }
+  if(spr==='13d'){ why.push('NFPA 13D exception in 3.2.4.1.(2) noted; unsprinklered triggers still checked'); }
+  document.querySelectorAll('.trig:checked').forEach(c=>{ req=true; why.push('3.2.4.1.(4) trigger: '+c.parentElement.textContent.trim()); });
+  const ex=[...document.querySelectorAll('.exem:checked')].map(c=>c.value);
+  if(ex.length && spr==='no'){ req=false; why.push('Exemption applies: '+ex.join(', ')); }
+  let s=(req?'FIRE ALARM REQUIRED:':'FIRE ALARM NOT REQUIRED by 3.2.4.1 on these facts:')+'\n';
+  if(!why.length) s+=' - no trigger present and no sprinkler system\n'; else why.forEach(w=>s+=' - '+w+'\n');
+  s+='Emergency power duration for this building class: '+DUR[cls]+'\n';
+  s+='If a fire alarm is required in any portion, one system serves the whole building (3.2.4.2).';
+  document.getElementById('out').textContent=s;
+}
+
+</script>
+</body>
+</html>
