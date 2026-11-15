@@ -1,0 +1,50 @@
+{
+  "triggers_3_2_4_1_4": [
+    "Contains a contained use area",
+    "Contains an impeded egress zone",
+    "More than 3 storeys in building height (including below the first storey)",
+    "Total occupant load more than 300 (other than open-air seating)",
+    "Occupant load more than 150 above or below the first storey",
+    "School, college or child care facility with occupant load more than 40",
+    "Licensed beverage establishment or licensed restaurant with occupant load more than 150",
+    "Group F, Division 3 (low-hazard industrial) occupant load more than 75 above or below the first storey",
+    "Group F, Division 2 (medium-hazard industrial) occupant load more than 75 above or below the first storey",
+    "Residential occupancy with sleeping accommodation for more than 10 persons",
+    "Group F, Division 1 (high-hazard industrial) occupant load more than 25",
+    "Occupant load more than 300 below an open-air seating area",
+    "Care and treatment occupancy for more than 10 persons receiving care or treatment",
+    "Care occupancy for more than 10 persons receiving care"
+  ],
+  "sprinkler_rule": "3.2.4.1.(1): a fire alarm system is required in any building in which an automatic sprinkler system is installed (exceptions: NFPA 13D systems, and buildings with fewer than 9 sprinklers per Sentence 3.2.5.12.(4)).",
+  "exemptions": [
+    "3.2.4.1.(4.1): hotel not more than 3 storeys where each suite has direct access to an exterior exit facility to ground level.",
+    "3.2.4.1.(5): unsprinklered residential occupancy where not more than 4 suites share a common means of egress, or each suite has direct access to an exterior exit facility to ground level.",
+    "3.2.4.1.(6): storage garage conforming to Article 3.2.2.92. in an unsprinklered building with no other occupancies."
+  ],
+  "emergency_lighting_spaces_3_2_7_3": [
+    "Exits",
+    "Principal routes providing access to exit in open floor areas and in service rooms",
+    "Corridors used by the public",
+    "Corridors serving patients'/residents' sleeping rooms in Group B-2 or B-3",
+    "Corridors serving classrooms",
+    "Underground walkways",
+    "Public corridors",
+    "Group A-1 floor areas where the public may congregate, and Group A-2/A-3 with occupant load 60 or more",
+    "Day care centre floor areas",
+    "Food preparation areas in commercial kitchens",
+    "Washrooms with fixtures for public use",
+    "Locations of electromagnetic-lock doors per 3.4.6.16.(5)(k)",
+    "Universal washrooms (3.8.3.12) and universal shower rooms (3.8.3.13)",
+    "Principal access-to-exit routes in undivided Group D, E or F floor areas",
+    "Internal corridors/aisles serving as principal routes to exits in subdivided Group D, E or F floor areas not served by a public corridor"
+  ],
+  "illumination": "Average not less than 10 lx at floor or tread level; minimum not less than 1 lx (3.2.7.3.(3)).",
+  "durations_3_2_7_4": {
+    "high": "2 h \u2014 building within Subsection 3.2.6 (high buildings), 3.2.7.4.(1)(b)",
+    "groupB": "1 h \u2014 Group B building not within Subsection 3.2.6",
+    "retirement": "1 h \u2014 building containing a Group C retirement home, not within Subsection 3.2.6",
+    "art51_60": "1 h \u2014 building within Article 3.2.2.51. or 3.2.2.60.",
+    "other": "30 min \u2014 any other occupancy (the default)"
+  },
+  "source": "OBC 2024 Articles 3.2.4.1, 3.2.7.3, 3.2.7.4, verified at ontario.ca 2024 Building Code Compendium Part 3, 2026-11-15"
+}
